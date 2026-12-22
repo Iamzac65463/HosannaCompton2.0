@@ -107,6 +107,28 @@ const HOSANNA_PROMOTION_END = '';
 #hosanna-promo .hp-prayer-info .hp-cta{align-self:flex-start}
 }
 @media(prefers-reduced-motion:reduce){#hosanna-promo .hp-detail-panel{animation:none!important}}
+
+/* App-style controls sit on the original artwork, never on separate bars. */
+#hosanna-promo{border:0;border-radius:10px;max-height:calc(100dvh - 24px);--hp-overlay-ink:#fff5e3;--hp-overlay-shadow:0 1px 4px #220f0dc9}
+#hosanna-promo[data-active-promotion="christmas"]{width:min(510px,calc(100% - 24px),calc((100dvh - 24px)*.75));max-width:510px}
+#hosanna-promo[data-active-promotion="we-abide"]{width:min(990px,calc(100% - 24px),calc((100dvh - 24px)*1.8));max-width:990px;--hp-overlay-ink:#28362b;--hp-overlay-shadow:0 1px 3px #fff9e7d9}
+#hosanna-promo .hp-slide{padding-top:0}
+#hosanna-promo .hp-details-trigger{padding:0}
+#hosanna-promo .hp-art img,#hosanna-promo .hp-prayer-image,#hosanna-promo .hp-details-trigger[aria-expanded="true"] img{width:100%;height:auto;max-height:none;object-fit:contain}
+#hosanna-promo .hp-close,#hosanna-promo .hp-arrow,#hosanna-promo .hp-cue,#hosanna-promo .hp-details-pill{border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--hp-overlay-ink);text-shadow:var(--hp-overlay-shadow)}
+#hosanna-promo .hp-reel-top{top:5px;left:9px;gap:4px;color:var(--hp-overlay-ink)}
+#hosanna-promo .hp-cue{padding:9px 5px;gap:6px;font-size:12px;letter-spacing:.01em}
+#hosanna-promo .hp-status,#hosanna-promo .hp-hint{color:inherit;font-weight:500}
+#hosanna-promo .hp-dots i{width:5px;height:5px;background:currentColor;opacity:.45}
+#hosanna-promo .hp-dots i.active{width:10px;background:currentColor;opacity:1}
+#hosanna-promo .hp-close{top:3px;right:4px;width:44px;height:44px;font:300 27px/1 Arial,sans-serif}
+#hosanna-promo .hp-close:hover{color:var(--hp-overlay-ink);opacity:.75}
+#hosanna-promo .hp-arrow{width:36px;height:44px}
+#hosanna-promo .hp-details-pill{bottom:3px;gap:5px;padding:10px 8px;font:500 12px/1.25 'Segoe UI',Arial,sans-serif;letter-spacing:.015em}
+#hosanna-promo .hp-details-pill span{font-size:15px;height:auto}
+#hosanna-promo .hp-details-trigger:focus-visible{outline-offset:-4px}
+@media(max-width:650px){#hosanna-promo[data-active-promotion="christmas"]{max-width:420px}#hosanna-promo[data-active-promotion="we-abide"]{max-width:420px}}
+
 `;
   document.head.append(css);
   const modal = document.createElement('dialog');
