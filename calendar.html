@@ -14,7 +14,7 @@
 .mini-grid span.range-start::before{left:1px;border-radius:999px 0 0 999px}
 .mini-grid span.range-end::before{right:1px;border-radius:0 999px 999px 0}
 .mini-grid span.range-single::before{width:100%;left:0;border-radius:999px}
-.mini-grid span.event-day{color:#fff;font-weight:700}
+.mini-grid span.event-day,.mini-grid .sunday.event-day:not(.dow){color:#fff;font-weight:700}
 .mini-grid span.event-day::after{content:"";position:absolute;pointer-events:none;top:50%;left:50%;width:1.7em;height:1.7em;max-width:100%;transform:translate(-50%,-50%);background:#34513a;border-radius:50%;z-index:-1}
 .calendar-key{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:8px;font-size:12px;color:#54614f}.calendar-key span{display:inline-flex;align-items:center;gap:6px}.key-day:before,.key-range:before{content:"";display:inline-block;width:12px;height:12px;background:#34513a;border-radius:50%}.key-range:before{width:24px;background:#dce7cf;border-radius:99px}
 @media(max-width:600px){.mini-grid{--date-gap:2px}.mini-grid span:not(.dow){min-height:1.9em}.mini-grid span.event-day::after,.mini-grid span.event-range::before,.mini-grid span.range-single::before{height:1.6em}.mini-grid span.event-day::after{width:1.6em}.calendar-key{font-size:11px}}
