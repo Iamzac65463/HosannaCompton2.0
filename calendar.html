@@ -18,6 +18,41 @@
 .mini-grid span.event-day::after{content:"";position:absolute;pointer-events:none;top:50%;left:50%;width:1.7em;height:1.7em;max-width:100%;transform:translate(-50%,-50%);background:#34513a;border-radius:50%;z-index:-1}
 .calendar-key{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:8px;font-size:12px;color:#54614f}.calendar-key span{display:inline-flex;align-items:center;gap:6px}.key-day:before,.key-range:before{content:"";display:inline-block;width:12px;height:12px;background:#34513a;border-radius:50%}.key-range:before{width:24px;background:#dce7cf;border-radius:99px}
 @media(max-width:600px){.mini-grid{--date-gap:2px}.mini-grid span:not(.dow){min-height:1.9em}.mini-grid span.event-day::after,.mini-grid span.event-range::before,.mini-grid span.range-single::before{height:1.6em}.mini-grid span.event-day::after{width:1.6em}.calendar-key{font-size:11px}}
+
+/* Hosanna calendar — high contrast editorial palette. */
+:root{--cal-ink:#101510;--cal-panel:#202820;--cal-panel-selected:#29392a;--cal-lime:#c9e780;--cal-cream:#f4f1e7;--cal-muted:#bdc9b9;--cal-duration:#455b40}
+body{background:var(--cal-ink);color:var(--cal-cream)}
+.hero{background:var(--cal-lime);color:var(--cal-ink)}
+.hero-year{color:#a8c95b;opacity:.65}
+.hero p:not(.eyebrow){color:#273626}
+.hero .eyebrow{color:#273626}
+.year-grid{gap:12px}
+.section-head p,.calendar-key{color:var(--cal-muted)}
+.section-head h2 em{color:var(--cal-lime)}
+.month{background:var(--cal-panel);border-color:#3b493a;color:var(--cal-cream)}
+.month:hover{background:#2a3929;border-color:#a4be74}
+.month.is-selected{background:var(--cal-panel-selected);border-color:var(--cal-lime)}
+.month.is-selected .month-top strong{color:var(--cal-lime)}
+.month-number{color:#a9b7a4}
+.mini-grid .dow{color:#aebcab;border-color:#485746}
+.mini-grid .sunday:not(.dow){color:#d8e3cf}
+.mini-grid span.event-range::before,.mini-grid span.range-single::before{background:var(--cal-duration)}
+.mini-grid span.event-day,.mini-grid .sunday.event-day:not(.dow){color:#101510}
+.mini-grid span.event-day::after{background:var(--cal-lime)}
+.key-day:before{background:var(--cal-lime)}
+.key-range:before{background:var(--cal-duration)}
+.detail{background:var(--cal-cream);color:var(--cal-ink)}
+.detail .eyebrow{color:#53644e}
+.agenda-tools,.live-calendar{border-color:#b8c0ad}
+.agenda-switch{background:#dedfd1}
+.agenda-switch button[aria-pressed=true]{background:var(--cal-ink);color:var(--cal-lime)}
+.agenda{background:#fffdf6;border-color:#c8cbbc}
+.date-card{background:var(--cal-lime);color:var(--cal-ink)}
+.event-row{border-color:#dcded0}
+.event-title{color:var(--cal-ink)}
+.agenda-count,.agenda-source,.event-time,.event-period,.note{color:#475443}
+.controls button:hover{background:var(--cal-ink);color:var(--cal-lime)}
+@media(max-width:600px){.year-grid{gap:8px}}
 </style></head><body><a class="skip" href="#main">Skip to calendar</a><header><a href="/" aria-label="Hosanna Church home"><img src="/assets/hosanna-logo.webp" alt="Hosanna Church" width="2048" height="1408"></a><nav aria-label="Main navigation"><a href="/#about">ABOUT</a><a href="/#celebrate">EVENTS</a><a href="/calendar.html" aria-current="page">CALENDAR</a><a href="https://pushpay.com/g/thehosannachurch" target="_blank" rel="noopener noreferrer">GIVE</a></nav></header>
 <main id="main"><section class="hero"><div class="hero-year" aria-hidden="true">2027</div><div class="hero-copy"><p class="eyebrow">Life at Hosanna</p><h1>2027 Church<br><em>calendar.</em></h1><p>Worship, grow and do life together. Explore what's happening at Hosanna throughout the year.</p></div></section>
 <section class="wrap" aria-labelledby="year-title"><div class="section-head"><h2 id="year-title">The year <em>ahead.</em></h2><div><p>Select a month to view church events.</p><div class="calendar-key" aria-label="Event date key"><span class="key-day">Event or start date</span><span class="key-range">Event duration</span></div></div></div><div class="year-grid"><button class="month is-selected" type="button" data-month="0" aria-pressed="true" aria-label="View January 2027 events"><span class="month-top"><strong>January</strong><span class="month-number">01</span></span><span class="mini-grid" aria-hidden="true"><span class="dow">S</span><span class="dow">M</span><span class="dow">T</span><span class="dow">W</span><span class="dow">T</span><span class="dow">F</span><span class="dow">S</span><span class="sunday"></span><span></span><span></span><span></span><span></span><span>1</span><span>2</span><span class="sunday">3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="sunday">10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span class="sunday">17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span class="sunday">24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span class="sunday">31</span><span></span><span></span><span></span><span></span><span></span><span></span></span></button>
