@@ -1,7 +1,6 @@
 (() => {
   'use strict';
-  const FILM = 'https://drive.google.com/file/d/1bJDXc6XqxXD-aBc8IMDeHsdG8q6D8nqb/view?usp=drivesdk';
-  const EMBED = 'https://drive.google.com/file/d/1bJDXc6XqxXD-aBc8IMDeHsdG8q6D8nqb/preview';
+  const FILM = '/assets/hosanna-2026-film.mp4';
   const END = Date.parse('2027-01-04T00:00:00-08:00');
   const SEEN = 'hosanna-year-in-review-2026-seen';
   const ABIDE_KEY = 'hosanna-promo-seen:we-abide-2027-after-year-review';
@@ -57,6 +56,22 @@
 @media(max-width:600px){#year-in-review{padding:22px 6%;align-items:flex-start;flex-direction:column;gap:8px}#year-in-review .yr-strip-actions{gap:18px}#hosanna-year-review .yr-headline{font-size:clamp(2.65rem,10.9vw,4.8rem)}#hosanna-year-review .yr-kicker{letter-spacing:.13em;font-size:.63rem;margin-bottom:18px}#hosanna-year-review .yr-year{margin:14px 0 25px}#hosanna-year-review .yr-bar{padding-inline:6vw}#hosanna-year-review .yr-footer{margin-inline:6vw}#hosanna-year-review .yr-screen{width:100%}#hosanna-year-review .yr-player{padding-inline:3vw}#hosanna-year-review .yr-abide{display:none}}
 @media(max-height:550px) and (orientation:landscape){#hosanna-year-review .yr-bar{padding-block:8px 0}#hosanna-year-review .yr-opening{padding:5px 5vw 12px}#hosanna-year-review .yr-kicker{margin-bottom:9px}#hosanna-year-review .yr-headline{font-size:clamp(2rem,7vw,4.4rem)}#hosanna-year-review .yr-year{font-size:2.7rem;margin:8px 0 12px}#hosanna-year-review .yr-footer{padding:3px 0}#hosanna-year-review .yr-player{gap:4px;padding-bottom:4px}#hosanna-year-review .yr-screen{width:min(100%,calc((100dvh - 150px)*16/9))}#hosanna-year-review .yr-thanks{display:none}}
 @media(prefers-reduced-motion:reduce){#hosanna-year-review[open],#hosanna-year-review .yr-cover img{animation:none!important}#hosanna-year-review .yr-cover img:first-child{opacity:1}#hosanna-year-review .yr-cover img:not(:first-child){opacity:0}#hosanna-year-review .yr-play{transition:none}}
+/* Native theatre view: no iframe, no branding overlays, preserve the whole frame. */
+#hosanna-year-review.yr-watching{background:#000;overflow:hidden}
+#hosanna-year-review.yr-watching .yr-bar{position:absolute;inset:0 0 auto 0;pointer-events:none;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));justify-content:flex-end;z-index:4}
+#hosanna-year-review.yr-watching .yr-brand,#hosanna-year-review.yr-watching .yr-footer{display:none}
+#hosanna-year-review.yr-watching .yr-close{pointer-events:auto;text-shadow:0 1px 8px #000;background:#0007;border-radius:0}
+#hosanna-year-review.yr-watching .yr-player{position:absolute;inset:0;display:block;padding:0;background:#000;min-height:100%}
+#hosanna-year-review.yr-watching .yr-screen{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;background:#000}
+#hosanna-year-review .yr-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+#hosanna-year-review .yr-outro,#hosanna-year-review .yr-video-error{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,#101713ec,#101713f9);color:#f5f3ea;display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;padding:5vw;gap:18px}
+#hosanna-year-review .yr-outro h2{font:italic 400 clamp(2.5rem,7vw,5.75rem)/.98 Georgia,serif;color:#c3d6bd;letter-spacing:-.05em;max-width:950px}
+#hosanna-year-review .yr-outro p{margin:0;color:#f5f3ea;font-size:clamp(1rem,2vw,1.5rem)}
+#hosanna-year-review .yr-outro-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:25px}
+#hosanna-year-review .yr-outro button,#hosanna-year-review .yr-video-error button{min-height:44px;border:0;background:none;color:inherit;border-bottom:1px solid currentColor;padding:10px 0;font:inherit;cursor:pointer}
+#hosanna-year-review .yr-video-error p{margin:0;max-width:460px;color:#f5f3ea;line-height:1.5}
+#hosanna-year-review .yr-close:focus-visible{outline:2px solid #c3d6bd}
+
   `;
   document.head.append(style);
   const modal = document.createElement('dialog');
@@ -71,7 +86,11 @@
   <p class="yr-year">2026.</p>
   <button class="yr-play" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5 17 10 5 17.5Z"/></svg>Watch the film</button>
 </div>
-<div class="yr-player" hidden><h2 tabindex="-1">2026 — Year in Review</h2><div class="yr-screen"></div><p class="yr-player-note">Press play to begin. <a class="yr-direct" target="_blank" rel="noopener noreferrer" href="${FILM}">Open the film in Google Drive</a> if needed.</p><p class="yr-thanks">Thank you, Jesus, for 2026. Here's to 2027.</p></div>
+<div class="yr-player" hidden>
+  <div class="yr-screen"></div>
+  <div class="yr-outro" hidden><h2>Thank you, Jesus,<br>for 2026.</h2><p>Here's to 2027.</p><div class="yr-outro-actions"><button class="yr-rewatch" type="button">Watch again</button><button class="yr-return" type="button">Continue to website</button></div></div>
+  <div class="yr-video-error" hidden><p>The film couldn't load. Please try again.</p><button class="yr-retry" type="button">Retry playback</button><button class="yr-error-close" type="button">Continue to website</button></div>
+</div>
 <div class="yr-footer"><span>2026 — Year in Review</span><button class="yr-abide" type="button">21 Days of Prayer</button><button class="yr-continue" type="button">Continue to website</button></div>
   `;
   document.body.append(modal);
@@ -107,19 +126,49 @@
       cover.append(img);
     }
   }
+  const outro = modal.querySelector('.yr-outro');
+  const videoError = modal.querySelector('.yr-video-error');
+  let currentVideo = null;
   function watch() {
     opening.hidden = true;
     player.hidden = false;
+    outro.hidden = true;
+    videoError.hidden = true;
     modal.classList.add('yr-watching');
-    if (!screen.querySelector('iframe')) {
-      const iframe = document.createElement('iframe');
-      iframe.title = 'Hosanna 2026 year-in-review film';
-      iframe.allow = 'autoplay; fullscreen; picture-in-picture';
-      iframe.allowFullscreen = true;
-      iframe.src = EMBED;
-      screen.append(iframe);
+    if (!currentVideo) {
+      const video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.setAttribute('aria-label','Hosanna 2026 year-in-review film');
+      video.poster = frames[0];
+      video.src = FILM;
+      video.addEventListener('ended',()=>{
+        outro.hidden = false;
+        modal.querySelector('.yr-rewatch').focus({preventScroll:true});
+      });
+      video.addEventListener('error',()=>{
+        videoError.hidden = false;
+        modal.querySelector('.yr-retry').focus({preventScroll:true});
+      });
+      screen.append(video);
+      currentVideo = video;
     }
-    player.querySelector('h2').focus({preventScroll:true});
+    if(currentVideo.ended) currentVideo.currentTime=0;
+    const play = currentVideo.play();
+    if (play) play.catch(()=>{/* The native play control remains available if autoplay is blocked. */});
+    currentVideo.focus({preventScroll:true});
+  }
+  function clearVideo() {
+    if (currentVideo) {
+      currentVideo.pause();
+      currentVideo.removeAttribute('src');
+      currentVideo.load();
+      currentVideo = null;
+    }
+    screen.replaceChildren();
+    outro.hidden=true;
+    videoError.hidden=true;
   }
   function openFilm(direct = false) {
     if (typeof modal.showModal !== 'function') return false;
@@ -137,18 +186,22 @@
   }
   function closeFilm() { if (modal.open) modal.close(); }
   modal.querySelector('.yr-play').addEventListener('click',watch);
+  modal.querySelector('.yr-rewatch').addEventListener('click',watch);
+  modal.querySelector('.yr-retry').addEventListener('click',()=>{clearVideo();watch()});
+  modal.querySelector('.yr-return').addEventListener('click',closeFilm);
+  modal.querySelector('.yr-error-close').addEventListener('click',closeFilm);
   modal.querySelector('.yr-close').addEventListener('click',closeFilm);
   modal.querySelector('.yr-continue').addEventListener('click',closeFilm);
   modal.querySelector('.yr-abide').addEventListener('click',()=>{manualAbide=true;closeFilm()});
   modal.addEventListener('close',()=>{
-    screen.replaceChildren();
+    clearVideo();
     opening.hidden=false;player.hidden=true;modal.classList.remove('yr-watching');
     cover.replaceChildren();
     document.body.style.overflow=previousOverflow;
     if(previousFocus && typeof previousFocus.focus==='function') previousFocus.focus({preventScroll:true});
     if(manualAbide) loadAbide(true);
   });
-  replay?.addEventListener('click', event=>{if(openFilm(false))event.preventDefault()});
+  replay?.addEventListener('click', event=>{if(openFilm(true))event.preventDefault()});
   abide?.addEventListener('click',()=>loadAbide(true));
   let seen=false;
   try { seen=sessionStorage.getItem(SEEN)==='1'; } catch {}
