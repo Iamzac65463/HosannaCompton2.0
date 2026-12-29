@@ -1,9 +1,9 @@
 // Website promotion control: change true to false to hide the pop-up for everyone.
 const HOSANNA_PROMOTION_ENABLED = true;
 // Change the campaign ID when replacing the flyer so visitors see the new campaign.
-const HOSANNA_PROMOTION_ID = 'christmas-and-we-abide-2027-unobstructed';
+const HOSANNA_PROMOTION_ID = 'we-abide-2027-after-year-review';
 // To hide only one flyer, change its setting to false.
-const SHOW_CHRISTMAS = true;
+const SHOW_CHRISTMAS = false;
 const SHOW_WE_ABIDE = true;
 // Optional ISO date/time (Pacific offset included) to automatically stop showing the promotion.
 const HOSANNA_PROMOTION_END = '';
