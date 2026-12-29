@@ -16,46 +16,49 @@
 #year-in-review .yr-strip-actions a,#year-in-review .yr-strip-actions button{border:0;border-bottom:1px solid currentColor;background:none;text-decoration:none;color:inherit;font:inherit;font-weight:500;padding:9px 0;min-height:44px;cursor:pointer;white-space:nowrap}
 #year-in-review .yr-strip-actions button{color:#c3d6bd;font-size:.9rem}
 #year-in-review :focus-visible{outline:2px solid #c3d6bd;outline-offset:4px}
-#hosanna-year-review{position:fixed;inset:0;margin:0;border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:auto;background:#101713;color:#f5f3ea;font:16px/1.45 Arial,sans-serif;isolation:isolate}
-#hosanna-year-review[open]{display:flex;flex-direction:column;animation:yr-enter .55s ease both}
-#hosanna-year-review::backdrop{background:#101713}
+#hosanna-year-review{--yr-ink:#101b15;--yr-paper:#f7f4e9;--yr-sage:#c8dcba;position:fixed;inset:0;margin:0;border:0;padding:0;width:100%;height:100dvh;max-width:none;max-height:none;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 80% 16%,#324c36 0%,transparent 47%),linear-gradient(150deg,#182b20,#0b1510 65%);color:var(--yr-paper);font:16px/1.45 Arial,Helvetica,sans-serif;isolation:isolate;color-scheme:dark}
+#hosanna-year-review[open]{display:flex;flex-direction:column;animation:yr-enter .4s ease both}
+#hosanna-year-review::backdrop{background:#101b15}
 #hosanna-year-review *{box-sizing:border-box}
 #hosanna-year-review [hidden]{display:none!important}
-#hosanna-year-review .yr-cover{position:absolute;inset:0;overflow:hidden;z-index:-2;background:#17261e}
-#hosanna-year-review .yr-cover img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;opacity:0;animation:yr-montage 18s linear infinite;filter:saturate(.8)}
-#hosanna-year-review .yr-cover img:first-child{opacity:1;animation-delay:0s}
-#hosanna-year-review .yr-cover img:nth-child(2){animation-delay:6s}
-#hosanna-year-review .yr-cover img:nth-child(3){animation-delay:12s}
-#hosanna-year-review .yr-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#101713aa 0%,#101713bb 32%,#101713ba 64%,#101713ed 100%)}
-#hosanna-year-review .yr-bar{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:max(24px,env(safe-area-inset-top)) 5vw 15px;z-index:3;flex-shrink:0}
-#hosanna-year-review .yr-brand{font-family:Arial,sans-serif;font-size:clamp(1.05rem,2vw,1.55rem);font-weight:800;letter-spacing:-.055em}
-#hosanna-year-review .yr-close{display:grid;place-items:center;border:0;background:transparent;color:inherit;cursor:pointer;font:400 31px/1 Arial,sans-serif;width:48px;height:48px;padding:0}
-#hosanna-year-review .yr-opening{position:relative;flex:1;display:flex;min-height:0;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 5vw 34px}
-#hosanna-year-review .yr-kicker{color:#d4e3cc;font-size:clamp(.62rem,1vw,.8rem);font-weight:600;letter-spacing:.22em;margin:0 0 22px;text-transform:uppercase}
-#hosanna-year-review .yr-headline{font:700 clamp(2.9rem,8.8vw,8.3rem)/.88 Arial,sans-serif;letter-spacing:-.075em;margin:0;color:#f5f3ea;text-wrap:balance}
+#hosanna-year-review .yr-bar{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:max(20px,env(safe-area-inset-top)) max(5vw,env(safe-area-inset-right)) 10px max(5vw,env(safe-area-inset-left));z-index:3;flex-shrink:0}
+#hosanna-year-review .yr-brand{font-family:Arial,Helvetica,sans-serif;font-size:clamp(1.12rem,2vw,1.7rem);font-weight:900;letter-spacing:-.065em}
+#hosanna-year-review .yr-close{display:grid;place-items:center;border:1px solid #f7f4e94a;border-radius:50%;background:#ffffff08;color:inherit;cursor:pointer;font:300 28px/1 Arial,sans-serif;width:44px;height:44px;padding:0;transition:background .2s,border-color .2s;flex:none}
+#hosanna-year-review .yr-close:hover{background:#ffffff1a;border-color:#f7f4e9}
+#hosanna-year-review .yr-opening{width:100%;max-width:1500px;flex:1 0 auto;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,84px);padding:clamp(16px,3vh,42px) 5vw;margin:auto}
+#hosanna-year-review .yr-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+#hosanna-year-review .yr-edition{display:flex;gap:15px;align-items:center;margin:0 0 clamp(16px,3vh,30px);color:var(--yr-sage)}
+#hosanna-year-review .yr-year{font:italic 400 clamp(2.7rem,5vw,5rem)/.85 Georgia,serif;letter-spacing:-.085em;white-space:nowrap}
+#hosanna-year-review .yr-edition-label{font-size:clamp(.62rem,1vw,.82rem);font-weight:700;letter-spacing:.16em;line-height:1.4;max-width:9em;text-transform:uppercase;border-left:1px solid #c8dcba65;padding-left:15px}
+#hosanna-year-review .yr-headline{font:750 clamp(2.8rem,5.65vw,6.4rem)/.96 Arial,Helvetica,sans-serif;letter-spacing:-.065em;margin:0;color:var(--yr-paper);text-wrap:balance}
 #hosanna-year-review .yr-headline span{display:block}
-#hosanna-year-review .yr-year{font:italic 400 clamp(3rem,6.8vw,6.4rem)/1 Georgia,serif;color:#c3d6bd;letter-spacing:-.07em;margin:16px 0 32px}
-#hosanna-year-review .yr-play{display:flex;align-items:center;gap:14px;background:transparent;border:0;border-bottom:2px solid #f5f3ea;color:#f5f3ea;padding:10px 0 11px;font:500 clamp(1.1rem,2vw,1.42rem)/1.2 Arial,sans-serif;letter-spacing:-.025em;cursor:pointer;min-height:44px;transition:color .2s,border-color .2s}
-#hosanna-year-review .yr-play svg{width:19px;height:19px;fill:currentColor}
-#hosanna-year-review .yr-play:hover,#hosanna-year-review .yr-play:focus-visible{color:#c3d6bd;border-color:#c3d6bd}
-#hosanna-year-review .yr-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #f5f3ea50;margin:0 5vw;padding:16px 0 max(20px,env(safe-area-inset-bottom));color:#e2e9df;flex-shrink:0;font-size:clamp(.72rem,1.1vw,.95rem)}
+#hosanna-year-review .yr-headline span:last-child{color:var(--yr-sage)}
+#hosanna-year-review .yr-headline:focus{outline:none}
+#hosanna-year-review .yr-kicker{color:#e7e9df;font-size:clamp(.97rem,1.5vw,1.23rem);font-weight:400;letter-spacing:-.01em;margin:clamp(14px,2.5vh,25px) 0 clamp(20px,3.5vh,34px)}
+#hosanna-year-review .yr-play{display:flex;align-items:center;justify-content:flex-start;gap:13px;background:var(--yr-sage);border:0;border-radius:5px;color:#14231a;padding:15px 20px;font:700 clamp(1rem,1.65vw,1.2rem)/1.2 Arial,sans-serif;letter-spacing:-.025em;cursor:pointer;min-height:56px;min-width:220px;box-shadow:0 10px 32px #0003;text-align:left;transition:background .2s,transform .2s}
+#hosanna-year-review .yr-play svg{width:17px;height:17px;fill:currentColor;flex:none}
+#hosanna-year-review .yr-play .yr-duration{font-size:.7rem;font-weight:700;letter-spacing:.1em;margin-left:auto;padding-left:18px;white-space:nowrap;color:#354b37}
+#hosanna-year-review .yr-play:hover{background:#e1edcf;transform:translateY(-2px)}
+#hosanna-year-review .yr-play:active{transform:translateY(0)}
+#hosanna-year-review .yr-cover{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:780px;justify-self:end;min-width:0;align-content:center;padding:8px;background:#f7f4e90c;border:1px solid #f7f4e91f;border-radius:7px;box-shadow:0 20px 65px #0004}
+#hosanna-year-review .yr-cover img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:2px;background:#15251a}
+#hosanna-year-review .yr-cover img:first-child{grid-column:1/-1}
+#hosanna-year-review .yr-cover img:nth-child(n+2){aspect-ratio:2.25;object-position:center 45%}
+#hosanna-year-review .yr-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #f7f4e92e;margin:0 5vw;padding:9px 0 max(12px,env(safe-area-inset-bottom));color:#e2e9df;flex-shrink:0;font-size:clamp(.83rem,1.1vw,.97rem)}
+#hosanna-year-review .yr-footer .yr-continue{margin-left:auto}
 #hosanna-year-review .yr-continue,#hosanna-year-review .yr-abide{background:none;border:0;border-bottom:1px solid transparent;color:inherit;font:inherit;cursor:pointer;min-height:44px;padding:9px 0}
 #hosanna-year-review .yr-continue:hover,#hosanna-year-review .yr-abide:hover{border-color:currentColor}
 #hosanna-year-review .yr-player{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:11px;padding:4px 5vw 18px;background:#101713}
 #hosanna-year-review .yr-player h2{font:600 clamp(1.25rem,2vw,1.75rem)/1.1 Arial,sans-serif;letter-spacing:-.04em;margin:0;color:#f5f3ea}
-#hosanna-year-review .yr-screen{width:min(100%,1060px,calc((100dvh - 230px)*16/9));aspect-ratio:16/9;background:#000;position:relative}
-#hosanna-year-review .yr-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#hosanna-year-review .yr-player-note{font-size:clamp(.75rem,1.2vw,.95rem);margin:3px 0 0;color:#d4e3cc;text-align:center}
-#hosanna-year-review .yr-player-note a{color:inherit;text-underline-offset:3px}
-#hosanna-year-review .yr-thanks{font:italic 400 clamp(1rem,2vw,1.6rem)/1.25 Georgia,serif;color:#c3d6bd;margin:4px 0;text-align:center}
 #hosanna-year-review.yr-watching .yr-cover{visibility:hidden}
-#hosanna-year-review.yr-watching .yr-cover img{animation-play-state:paused}
-#hosanna-year-review :focus-visible{outline:2px solid #c3d6bd;outline-offset:5px}
+#hosanna-year-review :focus-visible{outline:2px solid var(--yr-sage);outline-offset:5px}
 @keyframes yr-enter{from{opacity:0}to{opacity:1}}
-@keyframes yr-montage{0%{opacity:0;transform:scale(1.01)}6%,29%{opacity:1}35%,100%{opacity:0;transform:scale(1.075)}}
-@media(max-width:600px){#year-in-review{padding:22px 6%;align-items:flex-start;flex-direction:column;gap:8px}#year-in-review .yr-strip-actions{gap:18px}#hosanna-year-review .yr-headline{font-size:clamp(2.65rem,10.9vw,4.8rem)}#hosanna-year-review .yr-kicker{letter-spacing:.13em;font-size:.63rem;margin-bottom:18px}#hosanna-year-review .yr-year{margin:14px 0 25px}#hosanna-year-review .yr-bar{padding-inline:6vw}#hosanna-year-review .yr-footer{margin-inline:6vw}#hosanna-year-review .yr-screen{width:100%}#hosanna-year-review .yr-player{padding-inline:3vw}#hosanna-year-review .yr-abide{display:none}}
-@media(max-height:550px) and (orientation:landscape){#hosanna-year-review .yr-bar{padding-block:8px 0}#hosanna-year-review .yr-opening{padding:5px 5vw 12px}#hosanna-year-review .yr-kicker{margin-bottom:9px}#hosanna-year-review .yr-headline{font-size:clamp(2rem,7vw,4.4rem)}#hosanna-year-review .yr-year{font-size:2.7rem;margin:8px 0 12px}#hosanna-year-review .yr-footer{padding:3px 0}#hosanna-year-review .yr-player{gap:4px;padding-bottom:4px}#hosanna-year-review .yr-screen{width:min(100%,calc((100dvh - 150px)*16/9))}#hosanna-year-review .yr-thanks{display:none}}
-@media(prefers-reduced-motion:reduce){#hosanna-year-review[open],#hosanna-year-review .yr-cover img{animation:none!important}#hosanna-year-review .yr-cover img:first-child{opacity:1}#hosanna-year-review .yr-cover img:not(:first-child){opacity:0}#hosanna-year-review .yr-play{transition:none}}
+@media(min-width:761px) and (max-height:690px){#hosanna-year-review .yr-cover{width:min(100%,calc((100dvh - 150px)*1.22))}#hosanna-year-review .yr-opening{padding-block:15px}#hosanna-year-review .yr-headline{font-size:clamp(2.6rem,5.3vw,4.65rem)}}
+@media(max-width:760px){#year-in-review{padding:22px 6%;align-items:flex-start;flex-direction:column;gap:8px}#year-in-review .yr-strip-actions{gap:18px}#hosanna-year-review .yr-bar{padding:max(14px,env(safe-area-inset-top)) 6vw 8px}#hosanna-year-review .yr-opening{grid-template-columns:minmax(0,1fr);justify-items:stretch;align-content:center;gap:clamp(18px,3vh,28px);padding:12px 6vw 22px;max-width:570px}#hosanna-year-review .yr-cover{grid-row:1;justify-self:stretch;max-width:none;gap:5px;padding:5px}#hosanna-year-review .yr-cover img:first-child{aspect-ratio:1.86}#hosanna-year-review .yr-cover img:nth-child(n+2){aspect-ratio:2.55}#hosanna-year-review .yr-edition{margin:0 0 14px;gap:11px}#hosanna-year-review .yr-year{font-size:clamp(2.3rem,10vw,3.7rem)}#hosanna-year-review .yr-edition-label{font-size:.65rem;padding-left:11px}#hosanna-year-review .yr-headline{font-size:clamp(2.25rem,10.7vw,4.3rem)}#hosanna-year-review .yr-kicker{font-size:.98rem;margin:12px 0 20px}#hosanna-year-review .yr-play{width:100%;padding:15px 17px;min-height:54px}#hosanna-year-review .yr-footer{margin-inline:6vw;padding-top:5px}#hosanna-year-review .yr-abide{display:none}#hosanna-year-review .yr-footer .yr-continue{margin:0 auto;font-weight:500;text-underline-offset:4px;text-decoration:underline;text-decoration-color:#f7f4e965}}
+@media(max-width:760px) and (max-height:730px){#hosanna-year-review .yr-opening{gap:16px;padding-block:8px 14px}#hosanna-year-review .yr-cover img:nth-child(n+2){display:none}#hosanna-year-review .yr-edition{margin-bottom:10px}#hosanna-year-review .yr-kicker{margin:10px 0 15px}}
+@media(max-width:760px) and (max-height:560px){#hosanna-year-review .yr-cover img:first-child{aspect-ratio:2.7}}
+@media(max-height:550px) and (orientation:landscape){#hosanna-year-review .yr-bar{padding-block:8px 0}#hosanna-year-review .yr-opening{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;max-width:none;padding:8px 5vw}#hosanna-year-review .yr-cover{grid-row:auto;width:100%;max-width:none}#hosanna-year-review .yr-cover img:nth-child(n+2){display:none}#hosanna-year-review .yr-cover img:first-child{aspect-ratio:16/9}#hosanna-year-review .yr-edition{margin-bottom:8px}#hosanna-year-review .yr-year{font-size:2.5rem}#hosanna-year-review .yr-headline{font-size:clamp(1.9rem,4.8vw,3.35rem)}#hosanna-year-review .yr-kicker{margin:8px 0 12px;font-size:.9rem}#hosanna-year-review .yr-play{width:auto;min-height:44px;padding:10px 15px}#hosanna-year-review .yr-footer{padding-block:2px}}
+@media(prefers-reduced-motion:reduce){#hosanna-year-review[open]{animation:none!important}#hosanna-year-review .yr-play,#hosanna-year-review .yr-close{transition:none}}
 /* Native theatre view: no iframe, no branding overlays, preserve the whole frame. */
 #hosanna-year-review.yr-watching{background:#000;overflow:hidden}
 #hosanna-year-review.yr-watching .yr-bar{position:absolute;inset:0 0 auto 0;pointer-events:none;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));justify-content:flex-end;z-index:4}
@@ -78,20 +81,22 @@
   modal.id = 'hosanna-year-review';
   modal.setAttribute('aria-label','Hosanna 2026 year in review');
   modal.innerHTML = `
-<div class="yr-cover" aria-hidden="true"></div>
 <div class="yr-bar"><span class="yr-brand">HOSANNA.</span><button class="yr-close" type="button" aria-label="Close year in review">×</button></div>
 <div class="yr-opening">
-  <p class="yr-kicker">A year of faith. Family. Purpose.</p>
-  <h2 class="yr-headline" id="yr-headline"><span>LOOK WHAT</span><span>GOD HAS DONE.</span></h2>
-  <p class="yr-year">2026.</p>
-  <button class="yr-play" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5 17 10 5 17.5Z"/></svg>Watch the film</button>
+  <div class="yr-copy">
+    <div class="yr-edition"><span class="yr-year">2026.</span><span class="yr-edition-label">Year in review</span></div>
+    <h2 class="yr-headline" id="yr-headline" tabindex="-1" autofocus><span>Look what</span><span>God has done.</span></h2>
+    <p class="yr-kicker">A year of faith, family and purpose.</p>
+    <button class="yr-play" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5 17 10 5 17.5Z"/></svg><span>Watch the film</span><span class="yr-duration">3 MIN</span></button>
+  </div>
+  <div class="yr-cover" aria-hidden="true"></div>
 </div>
 <div class="yr-player" hidden>
   <div class="yr-screen"></div>
   <div class="yr-outro" hidden><h2>Thank you, Jesus,<br>for 2026.</h2><p>Here's to 2027.</p><div class="yr-outro-actions"><button class="yr-rewatch" type="button">Watch again</button><button class="yr-return" type="button">Continue to website</button></div></div>
   <div class="yr-video-error" hidden><p>The film couldn't load. Please try again.</p><button class="yr-retry" type="button">Retry playback</button><button class="yr-error-close" type="button">Continue to website</button></div>
 </div>
-<div class="yr-footer"><span>2026 — Year in Review</span><button class="yr-abide" type="button">21 Days of Prayer</button><button class="yr-continue" type="button">Continue to website</button></div>
+<div class="yr-footer"><button class="yr-abide" type="button">21 Days of Prayer</button><button class="yr-continue" type="button">Continue to website</button></div>
   `;
   document.body.append(modal);
   const cover = modal.querySelector('.yr-cover');
@@ -120,9 +125,9 @@
   }
   function loadFrames() {
     if (cover.childElementCount) return;
-    for (const src of frames) {
+    for (const src of [frames[1],frames[0],frames[2]]) {
       const img = document.createElement('img');
-      img.src = src; img.alt = ''; img.decoding = 'async';
+      img.src = src; img.alt = ''; img.decoding = 'async'; img.width = 1286; img.height = 722; if (src === frames[1]) img.fetchPriority = 'high';
       cover.append(img);
     }
   }
@@ -181,7 +186,7 @@
     try { modal.showModal(); } catch { return false; }
     document.body.style.overflow = 'hidden';
     try { sessionStorage.setItem(SEEN,'1'); } catch {}
-    if (direct) watch(); else modal.querySelector('.yr-close').focus({preventScroll:true});
+    if (direct) watch(); else modal.querySelector('.yr-headline').focus({preventScroll:true});
     return true;
   }
   function closeFilm() { if (modal.open) modal.close(); }
