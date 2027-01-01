@@ -1,0 +1,98 @@
+/* Hosanna homepage motion layer. The original layout, typography, colors and
+   assets remain in index.html. Nothing is hidden until JS is ready. */
+html.hm-active { scroll-padding-top: 96px; }
+html.hm-active body > header {
+  position: fixed;
+  transition: background-color .42s ease, padding .42s cubic-bezier(.22,.61,.36,1),
+              box-shadow .42s ease, row-gap .42s ease;
+}
+html.hm-active body > header > a[aria-label="Hosanna Church home"] img {
+  transition: width .42s cubic-bezier(.22,.61,.36,1);
+}
+html.hm-active body > header .header-social svg {
+  transition: width .42s ease, height .42s ease;
+}
+html.hm-active body > header.hm-compact {
+  padding-block: 9px;
+  background-color: #000;
+  box-shadow: 0 4px 14px #0002;
+}
+html.hm-active body > header.hm-compact > a[aria-label="Hosanna Church home"] img { width: 87px; }
+html.hm-active body > header.hm-compact .header-social svg { width: 29px; height: 29px; }
+@media (max-width:800px) {
+  html.hm-active { scroll-padding-top: 100px; }
+  html.hm-active body > header.hm-compact { row-gap: 5px; padding-block: 7px; }
+  html.hm-active body > header.hm-compact > a[aria-label="Hosanna Church home"] img { width: 69px; }
+  html.hm-active body > header.hm-compact .header-social svg { width: 22px; height: 22px; }
+}
+@media (max-width:360px) {
+  html.hm-active body > header.hm-compact .header-social svg { width: 19px; height: 19px; }
+}
+
+/* Reveal uses transform; scroll-linked drift uses the independent translate
+   property, so the two motion systems can run together. */
+html.hm-active [data-hm-reveal] {
+  --hm-rise: 45px;
+  --hm-side: 0px;
+  --hm-duration: 1.1s;
+  --hm-delay: 0ms;
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--hm-duration) cubic-bezier(.22,.61,.36,1) var(--hm-delay),
+              transform var(--hm-duration) cubic-bezier(.22,.61,.36,1) var(--hm-delay);
+}
+html.hm-active [data-hm-reveal][data-hm-state="waiting"] {
+  opacity: 0;
+  transform: translate3d(var(--hm-side),var(--hm-rise),0);
+  transition: none;
+}
+html.hm-active [data-hm-reveal]:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+html.hm-active [data-hm-drift] { translate: 0 var(--hm-drift,0px); }
+/* Only the existing section palette is used. Settle back to the original
+   background immediately after the entrance transition. */
+@supports (background-color: color-mix(in srgb, white, black)) {
+  html.hm-active [data-hm-bg="entered"] { animation: hm-background-enter .52s ease-in-out both; }
+  @keyframes hm-background-enter {
+    from { background-color: color-mix(in srgb,var(--hm-own-bg) 86%,var(--hm-prev-bg)); }
+    to { background-color: var(--hm-own-bg); }
+  }
+}
+
+html.hm-active .hero-scroll-cue {
+  position: absolute; z-index: 2; bottom: 11px; left: 50%;
+  width: 40px; height: 40px; display: grid; place-items: center;
+  transform: translateX(-50%); color: #fff; text-decoration: none;
+  font: 400 27px/1 Arial,sans-serif;
+  animation: hm-cue-enter .78s .84s cubic-bezier(.22,.61,.36,1) both;
+  transition: opacity .28s ease;
+}
+html.hm-active .hero-scroll-cue.hm-cue-away:not(:focus-visible) {
+  opacity: 0; pointer-events: none; animation: none;
+}
+@keyframes hm-cue-enter {
+  0% { opacity:0; transform:translate(-50%,-20px); }
+  72% { opacity:1; transform:translate(-50%,4px); }
+  100% { opacity:1; transform:translate(-50%,0); }
+}
+@media (hover:hover) {
+  html.hm-active :is(.hero-actions .button,.about-belong .button,.visit-links .button,.text-signup) {
+    transition: translate .26s ease, background-color .25s ease, color .25s ease;
+  }
+  html.hm-active :is(.hero-actions .button,.about-belong .button,.visit-links .button,.text-signup):hover { translate: 0 -3px; }
+  html.hm-active #celebrate .controls button { transition: translate .22s ease, background-color .22s ease, color .22s ease; }
+  html.hm-active #celebrate .controls button:first-child:hover { translate: -3px 0; }
+  html.hm-active #celebrate .controls button:last-child:hover { translate: 3px 0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html.hm-active body > header, html.hm-active body > header img,
+  html.hm-active body > header .header-social svg, html.hm-active [data-hm-reveal],
+  html.hm-active [data-hm-bg], html.hm-active .hero-scroll-cue {
+    animation: none !important; transition: none !important;
+  }
+  html.hm-active [data-hm-reveal] { opacity: 1 !important; transform: none !important; }
+  html.hm-active [data-hm-drift] { translate: none !important; }
+}
