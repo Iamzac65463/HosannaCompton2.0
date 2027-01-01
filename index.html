@@ -311,14 +311,15 @@ body>header .header-social svg{width:52px;height:52px}
 @media(max-width:800px){.mission-hero{padding-top:190px}}
 @media(max-width:650px){.mission-hero{padding:184px 6% 53px;min-height:0;place-content:center}.mission-hero .statement-label{margin-bottom:15px;font-size:.69rem;letter-spacing:.2em}.mission-hero h1{font-size:clamp(2.15rem,9.5vw,3.65rem);line-height:1.08;letter-spacing:-.065em}.mission-hero h1 em{font-size:clamp(1.55rem,7.05vw,2.7rem);line-height:1.2;margin-top:5px}.mission-hero .hero-purpose{margin-top:26px;padding-top:23px}.mission-hero .statement-copy{font-size:clamp(1rem,4.45vw,1.28rem);line-height:1.5}.mission-hero .hero-actions{margin-top:24px;gap:9px}.mission-hero .hero-actions .button{font-size:.84rem;padding:12px 16px}}
 
-/* Native, soft vertical section snapping. No changes to section geometry.
-   Proximity snapping preserves momentum, touch scrolling and tall content.
-   Horizontal ministry-card scrolling remains independent. */
+/* Section-by-section vertical paging, without changing layout.
+   Native mandatory snapping settles each ordinary swipe at a section.
+   Oversized section interiors remain scrollable; the footer is one snap area.
+   Horizontal ministry-card scroll snapping stays independent. */
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-snap-type: y proximity; }
-  main > section, .journey-footer > .journey-visit {
+  html { scroll-snap-type: y mandatory; }
+  main > section, body > footer.journey-footer {
     scroll-snap-align: start;
-    scroll-snap-stop: normal;
+    scroll-snap-stop: always;
   }
 }
 @media (prefers-reduced-motion: reduce) {
