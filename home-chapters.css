@@ -1,0 +1,101 @@
+/* Full-screen homepage chapters. Native, axis-specific scrolling preserves
+   touch, trackpad, keyboard, hash navigation and the horizontal card rail. */
+html.hm-active {
+  --chapter-viewport: 100vh;
+  --chapter-nav: 78px;
+  --chapter-ribbon: 70.4px;
+  --chapter-height: calc(var(--chapter-viewport) - var(--chapter-nav));
+  scroll-padding-top: var(--chapter-nav);
+  scroll-snap-type: y mandatory;
+}
+@supports (height: 100dvh) {
+  html.hm-active { --chapter-viewport: 100dvh; }
+}
+@media (max-width: 800px) {
+  html.hm-active { --chapter-nav: 89px; }
+}
+html.hm-active main#main > section,
+html.hm-active footer.journey-footer {
+  min-height: var(--chapter-height);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-top: 0;
+}
+/* Keep the original hero behind the overlaid header. */
+html.hm-active main#main > .mission-hero {
+  min-height: var(--chapter-viewport);
+  scroll-margin-top: calc(0px - var(--chapter-nav));
+}
+/* Center event artwork in the available screen without cropping it. */
+html.hm-active #upcoming-events:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(22px, 3.6vh, 52px);
+}
+html.hm-active #upcoming-events .flyer-heading,
+html.hm-active #upcoming-events .flyer-grid {
+  width: 100%;
+  margin-inline: auto;
+}
+html.hm-active #upcoming-events .flyer-grid { margin-block: 0; }
+html.hm-active #upcoming-events .flyer-open img {
+  width: auto;
+  max-width: 100%;
+  max-height: max(190px, calc(var(--chapter-height) - 205px));
+  margin-inline: auto;
+}
+/* The existing narrow marquee is a ribbon at the top of the next chapter,
+   not an empty screen of its own. */
+html.hm-active main#main > #about {
+  min-height: max(0px, calc(var(--chapter-height) - var(--chapter-ribbon)));
+  scroll-margin-top: var(--chapter-ribbon);
+}
+/* Keep the poster ratio and artwork. Size the rail to the available height
+   on shorter screens; normal-height desktops retain the existing widths. */
+html.hm-active #celebrate {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(26px, 4.2vh, 66px);
+}
+html.hm-active #celebrate > h2 { margin-block: 14px 18px; }
+html.hm-active #celebrate .controls { align-self: flex-end; }
+html.hm-active #celebrate .celebrate-rail {
+  width: 100%;
+  min-width: 0;
+  --poster-width: clamp(220px, min(32vw, calc((var(--chapter-height) - 245px) * .8)), 366px);
+}
+@media (max-width: 650px) {
+  html.hm-active #celebrate .celebrate-rail {
+    --poster-width: clamp(210px, min(77vw, calc((var(--chapter-height) - 208px) * .8)), 320px);
+  }
+  html.hm-active #celebrate { padding-block: 22px 24px; }
+  html.hm-active #celebrate > h2 { margin-block: 12px 16px; }
+}
+html.hm-active #community { align-items: center; }
+html.hm-active .pastoral { padding-block: clamp(36px, 5vh, 80px); }
+html.hm-active #stay-connected { justify-content: center; }
+html.hm-active footer.journey-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+}
+@media (max-width: 650px) {
+  html.hm-active #community {
+    display: flex;
+    padding-bottom: calc(43.2vw + 35px);
+  }
+}
+/* Allow dialogs to open/close without retriggering document snap. The
+   original card animation and form/viewer behavior are independent. */
+html.hm-active:has(dialog[open]) { scroll-snap-type: none; }
+/* Retain a gentle alignment for users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html.hm-active {
+    scroll-snap-type: y proximity;
+    scroll-behavior: auto;
+  }
+}
