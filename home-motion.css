@@ -106,3 +106,114 @@ html.hm-active .hero-scroll-cue.hm-cue-away:not(:focus-visible) {
   html.hm-active [data-hm-reveal] { opacity: 1 !important; transform: none !important; }
   html.hm-active [data-hm-drift] { translate: none !important; }
 }
+
+
+/* Lively chapter choreography. Scroll-linked translate/scale and the
+   entrance transforms stay independent from the card's own 3D flip. */
+html.hm-active [data-hm-reveal] {
+  --hm-enter-ease: cubic-bezier(.18,.78,.20,1);
+  transition: opacity calc(var(--hm-duration) * .7) ease-out var(--hm-delay),
+              transform var(--hm-duration) var(--hm-enter-ease) var(--hm-delay);
+}
+html.hm-active [data-hm-reveal][data-hm-state="waiting"] {
+  opacity: 0;
+  transform: translate3d(var(--hm-side),var(--hm-rise),0);
+  transition: none;
+}
+html.hm-active [data-hm-kind="line"],
+html.hm-active [data-hm-kind="wipe"] {
+  clip-path: inset(-24px -24px -24px -24px);
+  transition: opacity calc(var(--hm-duration) * .64) ease-out var(--hm-delay),
+              transform var(--hm-duration) var(--hm-enter-ease) var(--hm-delay),
+              clip-path var(--hm-duration) cubic-bezier(.2,.7,.2,1) var(--hm-delay);
+}
+html.hm-active [data-hm-kind="line"][data-hm-state="waiting"] {
+  clip-path: inset(100% -24px 0 -24px);
+  transform: translate3d(var(--hm-side),var(--hm-rise),0) skewY(-3deg);
+}
+html.hm-active [data-hm-kind="wipe"][data-hm-state="waiting"] {
+  clip-path: inset(-24px 100% -24px 0);
+  transform: translate3d(var(--hm-side),var(--hm-rise),0) scale(1.065);
+}
+html.hm-active .heart-panel.color[data-hm-kind="wipe"][data-hm-state="waiting"] {
+  clip-path: inset(-24px 0 -24px 100%);
+}
+html.hm-active [data-hm-kind="pop"] {
+  --hm-enter-ease: cubic-bezier(.17,.75,.27,1.18);
+}
+html.hm-active [data-hm-kind="pop"][data-hm-state="waiting"] {
+  transform: translate3d(var(--hm-side),var(--hm-rise),0) scale(.82) rotate(-4deg);
+}
+html.hm-active [data-hm-kind="card"] {
+  --hm-enter-ease: cubic-bezier(.16,.75,.22,1.1);
+  transform-origin: center bottom;
+}
+html.hm-active [data-hm-kind="card"][data-hm-state="waiting"] {
+  transform: perspective(1100px) translate3d(var(--hm-side),var(--hm-rise),0) scale(.9) rotateX(12deg);
+}
+html.hm-active [data-hm-kind="words"] {
+  overflow: visible;
+  transition: opacity calc(var(--hm-duration) * .64) ease-out var(--hm-delay),
+              transform var(--hm-duration) var(--hm-enter-ease) var(--hm-delay);
+}
+html.hm-active .hm-kinetic-word {
+  display: inline-block;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  transform-origin: left bottom;
+  opacity: 1;
+  transform: none;
+  clip-path: inset(-13px -13px -17px -13px);
+  transition: transform 930ms cubic-bezier(.18,.78,.2,1.08) calc(var(--hm-delay) + var(--hm-word-delay)),
+              clip-path 830ms cubic-bezier(.2,.76,.23,1) calc(var(--hm-delay) + var(--hm-word-delay)),
+              opacity 540ms ease-out calc(var(--hm-delay) + var(--hm-word-delay));
+}
+html.hm-active [data-hm-kind="words"][data-hm-state="waiting"] .hm-kinetic-word {
+  opacity: 0;
+  transform: translateY(.72em) rotate(var(--hm-word-tilt));
+  clip-path: inset(100% -13px 0 -13px);
+  transition: none;
+}
+html.hm-active [data-hm-drift] {
+  translate: var(--hm-drift-x,0px) var(--hm-drift,0px);
+  scale: var(--hm-scale,1);
+}
+html.hm-active [data-hm-reveal]:focus-within,
+html.hm-active [data-hm-reveal]:focus-within .hm-kinetic-word {
+  opacity: 1;
+  clip-path: none;
+  transform: none;
+  transition: none;
+}
+@media(max-width:800px) {
+  html.hm-active [data-hm-reveal][data-hm-state="waiting"] {
+    transform: translate3d(calc(var(--hm-side) * .6),calc(var(--hm-rise) * .74),0);
+  }
+  html.hm-active [data-hm-kind="line"][data-hm-state="waiting"] {
+    transform: translate3d(calc(var(--hm-side) * .54),calc(var(--hm-rise) * .7),0) skewY(-2deg);
+  }
+  html.hm-active [data-hm-kind="wipe"][data-hm-state="waiting"] {
+    transform: translate3d(calc(var(--hm-side) * .54),calc(var(--hm-rise) * .74),0) scale(1.045);
+  }
+  html.hm-active [data-hm-kind="card"][data-hm-state="waiting"] {
+    transform: perspective(1100px) translate3d(0,calc(var(--hm-rise) * .8),0) scale(.93) rotateX(9deg);
+  }
+  html.hm-active [data-hm-kind="pop"][data-hm-state="waiting"] {
+    transform: translate3d(0,calc(var(--hm-rise) * .7),0) scale(.86);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html.hm-active [data-hm-reveal],
+  html.hm-active [data-hm-reveal] .hm-kinetic-word {
+    transition: none !important;
+    animation: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+  html.hm-active [data-hm-drift] {
+    translate: none !important;
+    scale: none !important;
+  }
+}

@@ -16,15 +16,16 @@
   let cue, observer, backgroundObserver, raf = 0;
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const all = (selector) => Array.from(document.querySelectorAll(selector));
-  const groupOf = el => el.closest('main > section, .journey-visit, .journey-footer, #faith-marquee');
-  function reveal(selector, duration = 1100, delay = 0, rise = 45, side = 0, stagger = 0) {
+  const groupOf = el => el.closest('main > section, .journey-footer, #faith-marquee');
+  function reveal(selector, duration = 1100, delay = 0, rise = 45, side = 0, stagger = 0, kind = 'rise') {
     all(selector).forEach((el, i) => {
       if (el.hasAttribute('data-hm-reveal')) return;
       const group = groupOf(el);
       if (!group) return;
       el.setAttribute('data-hm-reveal', '');
+      el.dataset.hmKind = kind;
       el.style.setProperty('--hm-duration', duration + 'ms');
-      el.style.setProperty('--hm-delay', Math.min(delay + i * stagger, 850) + 'ms');
+      el.style.setProperty('--hm-delay', Math.min(delay + i * stagger, kind === 'card' ? 300 : 650) + 'ms');
       el.style.setProperty('--hm-rise', rise + 'px');
       el.style.setProperty('--hm-side', side + 'px');
       // Content already above a restored/deep-linked scroll position remains readable.
@@ -34,80 +35,113 @@
       nodes.push(el);
     });
   }
-  function depth(selector, amplitude) {
+  function depth(selector, amplitude, side = 0, zoom = 0) {
     all(selector).forEach(el => {
       const group = groupOf(el);
       if (!group) return;
       el.setAttribute('data-hm-drift', '');
-      drift.set(el, { group, amplitude });
+      drift.set(el, { group, amplitude, side, zoom });
     });
   }
   function show(el) { el.dataset.hmState = 'shown'; }
 
+  // Animate the original words, without changing the heading text or wrapping
+  // its complete phrases in fixed-width containers.
+  function kineticWords(selector) {
+    all(selector).forEach(heading => {
+      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+      const originals = [];
+      while (walker.nextNode()) originals.push(walker.currentNode);
+      let index = 0;
+      originals.forEach(node => {
+        const parts = node.data.match(/\s+|\S+/g);
+        if (!parts || !parts.some(part => /\S/.test(part))) return;
+        const fragment = document.createDocumentFragment();
+        parts.forEach(part => {
+          if (!/\S/.test(part)) { fragment.append(document.createTextNode(part)); return; }
+          const word = document.createElement('span');
+          word.className = 'hm-kinetic-word';
+          word.textContent = part;
+          word.style.setProperty('--hm-word-delay', Math.min(index * 82, 420) + 'ms');
+          word.style.setProperty('--hm-word-tilt', (index % 2 ? 5 : -5) + 'deg');
+          fragment.append(word);
+          index++;
+        });
+        node.replaceWith(fragment);
+      });
+    });
+  }
+
   try {
-    // Hero: the original three lines enter one at a time, then supporting copy.
-    reveal('.hero-statement h1 > span, .hero-statement h1 > em', 1000, 40, 44, 0, 155);
-    reveal('.hero-purpose', 1250, 440, 24);
-    reveal('.hero-actions', 650, 650, 22);
-    depth('.mission-hero .hero-inner', 78);
+    // The mission unfolds as three separately directed typographic lines.
+    reveal('.hero-statement h1 > span, .hero-statement h1 > em', 1000, 0, 72, 0, 145, 'line');
+    reveal('.hero-purpose', 950, 320, 42);
+    reveal('.hero-actions', 720, 480, 32, 0, 0, 'pop');
+    depth('.mission-hero .hero-inner', 154);
+    depth('.hero-statement h1 > em', -38, 34);
 
-    // Event artwork: preserve its full framing and original viewer.
-    reveal('#upcoming-events h2', 1050, 0, 42);
-    reveal('#upcoming-events .flyer-calendar', 700, 140, 20);
-    reveal('#upcoming-events .flyer-grid > article', 1350, 100, 48, 0, 130);
-    depth('#upcoming-events h2', 24);
+    // Events: kinetic title and a full-image wipe, never a new flyer or crop.
+    reveal('#upcoming-events h2', 920, 0, 40, -18, 0, 'words');
+    reveal('#upcoming-events .flyer-calendar', 650, 120, 25, 28);
+    reveal('#upcoming-events .flyer-grid > article', 1100, 80, 70, 25, 125, 'wipe');
+    depth('#upcoming-events h2', 106, -26);
+    depth('#upcoming-events .flyer-grid > article', -40, 24, .045);
 
-    // Preserve the marquee's existing independent pause and loop.
-    reveal('#faith-marquee', 700, 0, 0);
-    // Standalone Where You Belong invitation.
-    reveal('#about .eyebrow', 750, 0, 20);
-    reveal('#about h2 > span, #about h2 > em', 1250, 60, 48, 0, 160);
-    reveal('#about .button', 700, 230, 25);
-    depth('#about h2', 40);
+    reveal('#faith-marquee', 680, 0, 0);
+    // Where You Belong: opening lines counter-move, then land together.
+    reveal('#about .eyebrow', 680, 0, 28);
+    reveal('#about h2 > span', 1000, 45, 68, -70, 0, 'line');
+    reveal('#about h2 > em', 1150, 145, 86, 70, 0, 'line');
+    reveal('#about .button', 760, 330, 32, 0, 0, 'pop');
+    depth('#about h2 > span', 114, -38);
+    depth('#about h2 > em', -64, 38);
 
-    // Existing horizontal rail: only visible cards enter; their 3D flip and
-    // scroll-snap remain independent.
-    reveal('#celebrate > .eyebrow', 750, 0, 22);
-    reveal('#celebrate > h2', 1250, 50, 50);
-    reveal('#celebrate .controls', 650, 100, 18);
-    reveal('#celebrate .gathering-card', 1000, 0, 14, 0, 105);
-    depth('#celebrate > h2', 34);
+    // The typography comes first; posters arrive like a deck of cards.
+    reveal('#celebrate > .eyebrow', 650, 0, 30);
+    reveal('#celebrate > h2', 960, 30, 58, 0, 0, 'words');
+    reveal('#celebrate .controls', 650, 170, 20, 26);
+    reveal('#celebrate .gathering-card', 940, 40, 66, 0, 100, 'card');
+    depth('#celebrate > h2', 100, -24);
+    depth('#celebrate > .eyebrow', 55);
 
-    // Community photographs retain their exact masks, crops and placement.
-    reveal('#community .eyebrow', 800, 0, 20);
-    reveal('#community h2', 1400, 60, 48);
-    reveal('#community .heart-copy > p:not(.eyebrow)', 1700, 100, 26);
-    reveal('#community .fellowship-mosaic', 1300, 80, 30);
-    reveal('#community .heart-panel', 1450, 110, 34, 0, 150);
-    depth('#community h2', 36);
-    depth('#community .fellowship-mosaic', -20);
-    depth('#community .heart-panel.monochrome', 14);
-    depth('#community .heart-panel.color', -15);
+    // Original photographs sweep in independently and move at different speeds.
+    reveal('#community .eyebrow', 680, 0, 24);
+    reveal('#community h2', 1050, 50, 68, -32, 0, 'words');
+    reveal('#community .heart-copy > p:not(.eyebrow)', 850, 200, 34);
+    reveal('#community .fellowship-mosaic', 1150, 70, 54, 45, 0, 'wipe');
+    reveal('#community .heart-panel', 1150, 125, 48, 52, 130, 'wipe');
+    depth('#community h2', 112, -30);
+    depth('#community .fellowship-mosaic', -65, 36, .04);
+    depth('#community .heart-panel.monochrome', 48, 22, .025);
+    depth('#community .heart-panel.color', -54, 42, .035);
 
-    // Pastoral portrait and biography: independent entrances and readable
-    // stagger, with no crop/scale or text replacement.
-    reveal('.pastoral > img', 1500, 40, 48);
-    reveal('.pastoral .eyebrow', 750, 0, 22);
-    reveal('.pastoral h2', 1300, 45, 46);
-    reveal('.pastoral-bio h3', 1050, 55, 30);
-    reveal('.pastoral-bio p', 1150, 0, 21, 0, 100);
-    depth('.pastoral > img', -26);
-    depth('.pastoral h2', 30);
+    // A portrait wipe, word-by-word headline, and staggered biography.
+    reveal('.pastoral > img', 1150, 25, 60, -40, 0, 'wipe');
+    reveal('.pastoral .eyebrow', 670, 0, 24);
+    reveal('.pastoral h2', 1000, 40, 48, 25, 0, 'words');
+    reveal('.pastoral-bio h3', 820, 100, 34);
+    reveal('.pastoral-bio p', 760, 90, 32, 0, 85);
+    depth('.pastoral > img', -68, -27, .045);
+    depth('.pastoral h2', 94, 25);
 
-    // Text sign-up and visit actions keep their original URLs and content.
-    reveal('#stay-connected .text-chat-icon', 1000, 0, 32);
-    reveal('#stay-connected h2', 1250, 80, 48);
-    reveal('#stay-connected .text-subhead, #stay-connected .text-copy', 1100, 100, 27, 0, 90);
-    reveal('#stay-connected .text-signup', 700, 200, 24);
-    depth('#stay-connected h2', 30);
+    // A springy icon and independently animated call to action.
+    reveal('#stay-connected .text-chat-icon', 920, 0, 42, 0, 0, 'pop');
+    reveal('#stay-connected h2', 1000, 70, 62, 0, 0, 'words');
+    reveal('#stay-connected .text-subhead, #stay-connected .text-copy', 820, 125, 32, 0, 100);
+    reveal('#stay-connected .text-signup', 740, 260, 30, 0, 0, 'pop');
+    depth('#stay-connected .text-chat-icon', -46, 0, .055);
+    depth('#stay-connected h2', 110);
 
-    reveal('#visit .eyebrow', 750, 0, 20);
-    reveal('#visit h2', 1250, 55, 44);
-    reveal('#visit .journey-visit-details > p', 1050, 0, 22, 0, 100);
-    reveal('#visit .visit-links', 700, 175, 22);
-    reveal('.journey-footer .journey-wordmark', 1300, 0, 44);
-    reveal('.journey-footer .journey-bottom', 850, 0, 15);
-    depth('#visit h2', 28);
+    reveal('#visit .eyebrow', 680, 0, 25);
+    reveal('#visit h2', 980, 30, 58, -24, 0, 'words');
+    reveal('#visit .journey-visit-details > p', 770, 90, 30, 0, 80);
+    reveal('#visit .visit-links', 680, 180, 32, 0, 0, 'pop');
+    reveal('.journey-footer .journey-wordmark', 1120, 75, 94, 0, 0, 'line');
+    reveal('.journey-footer .journey-bottom', 740, 180, 22);
+    depth('#visit h2', 95, -25);
+    depth('.journey-footer .journey-wordmark', 88, 0, .025);
+
+    kineticWords('[data-hm-kind="words"]');
 
     // Reveal when content enters the viewport, including horizontally
     // scrolling cards. No scroll hijacking or layout changes.
@@ -115,7 +149,7 @@
       for (const entry of entries) {
         if (entry.isIntersecting) show(entry.target);
       }
-    }, { rootMargin: '0px 0px -5% 0px', threshold: 0 });
+    }, { rootMargin: '0px 0px -3% 0px', threshold: 0 });
     nodes.forEach(el => observer.observe(el));
 
     // Smooth transition into the existing background colors of key chapters.
@@ -169,7 +203,7 @@
       const changes = [];
       for (const [group, children] of groups) {
         const box = rect(group);
-        if (box.height && box.top > height + 55) {
+        if (box.height && (box.top > height + 85 || box.bottom < -85)) {
           // Reset only when a section is safely below the screen, avoiding
           // flicker around the reveal threshold. Revisiting it replays motion.
           children.forEach(el => {
@@ -180,17 +214,29 @@
         }
       }
       for (const section of backgrounds) {
-        if (rect(section).top > height + 55 && section.dataset.hmBg === 'entered')
+        if ((rect(section).top > height + 85 || rect(section).bottom < -85) && section.dataset.hmBg === 'entered')
           changes.push(() => { section.dataset.hmBg = 'ready'; });
       }
       for (const [el, info] of drift) {
         const box = rect(info.group);
         if (!box.height) continue;
-        const amount = info.group === hero
-          ? -clamp(y / Math.max(1, box.height * .7), 0, 1) * info.amplitude
-          : clamp((box.top + box.height / 2 - height / 2) / ((height + box.height) / 2), -1, 1) * info.amplitude;
-        const offset = amount * (mobile.matches ? .65 : 1);
-        changes.push(() => el.style.setProperty('--hm-drift', offset.toFixed(2) + 'px'));
+        // Position is tied to scroll progress, not a timed scroll simulation.
+        // At the snap position all imagery and text return to their original
+        // alignment. Offscreen chapters do not need continuous style updates.
+        if (box.top > height * 2 || box.bottom < -height) continue;
+        const nav = mobile.matches ? 89 : 78;
+        const ribbon = info.group.id === 'about' ? 70.4 : 0;
+        const anchor = info.group === hero ? 0 : nav + ribbon;
+        const progress = clamp((box.top - anchor) / Math.max(1, height - anchor), -1, 1);
+        const strength = mobile.matches ? .58 : 1;
+        const offset = progress * info.amplitude * strength;
+        const side = progress * info.side * strength;
+        const scale = 1 + Math.abs(progress) * info.zoom * strength;
+        changes.push(() => {
+          el.style.setProperty('--hm-drift', offset.toFixed(2) + 'px');
+          el.style.setProperty('--hm-drift-x', side.toFixed(2) + 'px');
+          el.style.setProperty('--hm-scale', scale.toFixed(4));
+        });
       }
       changes.forEach(apply => apply());
     }
