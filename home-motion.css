@@ -217,3 +217,15 @@ html.hm-active [data-hm-reveal]:focus-within .hm-kinetic-word {
     scale: none !important;
   }
 }
+
+/* Moving offscreen artwork must never create a page-wide horizontal scroll.
+   Clip the horizontal axis only: the document remains the vertical scroll
+   container and the existing nested horizontal poster rail is untouched. */
+@supports (overflow-x: clip) {
+  html.hm-active main#main { overflow-x: clip; overflow-y: visible; }
+}
+@supports not (overflow-x: clip) {
+  html.hm-active #upcoming-events,
+  html.hm-active #about,
+  html.hm-active .pastoral { overflow: hidden; }
+}
