@@ -52,6 +52,11 @@ html.hm-active [data-hm-reveal]:focus-within {
   transition: none;
 }
 html.hm-active [data-hm-drift] { translate: 0 var(--hm-drift,0px); }
+/* Prevent vertical scrollbars caused by temporary reveal transforms in the
+   horizontal-only rail, without changing its sizing or horizontal snap. */
+html.hm-active #celebrate .celebrate-rail { overflow-y: hidden; }
+html.hm-active .journey-footer .journey-visit { background-color: transparent; }
+html.hm-active #about h2 > em { display: inline-block; }
 /* Only the existing section palette is used. Settle back to the original
    background immediately after the entrance transition. */
 @supports (background-color: color-mix(in srgb, white, black)) {
@@ -79,8 +84,13 @@ html.hm-active .hero-scroll-cue.hm-cue-away:not(:focus-visible) {
   100% { opacity:1; transform:translate(-50%,0); }
 }
 @media (hover:hover) {
-  html.hm-active :is(.hero-actions .button,.about-belong .button,.visit-links .button,.text-signup) {
+  html.hm-active :is(.hero-actions .button,.about-belong .button,.visit-links .button,.text-signup):not([data-hm-reveal]) {
     transition: translate .26s ease, background-color .25s ease, color .25s ease;
+  }
+  html.hm-active :is(.about-belong .button,.text-signup)[data-hm-state="shown"] {
+    transition: opacity var(--hm-duration) cubic-bezier(.22,.61,.36,1) var(--hm-delay),
+                transform var(--hm-duration) cubic-bezier(.22,.61,.36,1) var(--hm-delay),
+                translate .26s ease, background-color .25s ease, color .25s ease;
   }
   html.hm-active :is(.hero-actions .button,.about-belong .button,.visit-links .button,.text-signup):hover { translate: 0 -3px; }
   html.hm-active #celebrate .controls button { transition: translate .22s ease, background-color .22s ease, color .22s ease; }

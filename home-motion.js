@@ -70,7 +70,7 @@
     reveal('#celebrate > .eyebrow', 750, 0, 22);
     reveal('#celebrate > h2', 1250, 50, 50);
     reveal('#celebrate .controls', 650, 100, 18);
-    reveal('#celebrate .gathering-card', 1000, 0, 30, 0, 105);
+    reveal('#celebrate .gathering-card', 1000, 0, 14, 0, 105);
     depth('#celebrate > h2', 34);
 
     // Community photographs retain their exact masks, crops and placement.
@@ -120,7 +120,7 @@
 
     // Smooth transition into the existing background colors of key chapters.
     let previous = '#17251d';
-    for (const el of all('main > section, #visit')) {
+    for (const el of all('main > section, .journey-footer')) {
       if (el === hero || el.hidden) continue;
       const own = getComputedStyle(el).backgroundColor;
       if (own === 'rgba(0, 0, 0, 0)' || own === 'transparent') continue;
@@ -207,6 +207,32 @@
       }
     });
     frame();
+
+    // The site's existing welcome promotion covers the hero on first visit.
+    // Play the entrance once it closes, rather than behind the promotion.
+    let watchedPromo = false;
+    function watchWelcomePromotion() {
+      const promo = document.getElementById('hosanna-promo');
+      if (watchedPromo || !promo || getComputedStyle(promo).display === 'none') return;
+      watchedPromo = true;
+      const listener = new MutationObserver(() => {
+        if (promo.isConnected && getComputedStyle(promo).display !== 'none' && !promo.hidden) return;
+        listener.disconnect();
+        if (reduced.matches || window.scrollY > 80) return;
+        const items = groups.get(hero) || [];
+        items.forEach(el => { el.dataset.hmState = 'waiting'; });
+        if (cue) cue.style.animation = 'none';
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          items.forEach(show);
+          if (cue) cue.style.removeProperty('animation');
+        }));
+      });
+      listener.observe(promo, { attributes:true, attributeFilter:['style','class','hidden','aria-hidden'] });
+      if (promo.parentNode) listener.observe(promo.parentNode,{childList:true});
+    }
+    document.addEventListener('DOMContentLoaded',watchWelcomePromotion,{once:true});
+    window.addEventListener('load',watchWelcomePromotion,{once:true});
+    watchWelcomePromotion();
   } catch (error) {
     // The page, links and photos remain visible if motion cannot initialize.
     observer?.disconnect();
